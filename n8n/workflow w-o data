@@ -1,0 +1,840 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -3904,
+        304
+      ],
+      "id": "d64bb19b-5ae3-4654-a5cc-9ba0b1803ac2",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.content.parts[0].text }}",
+        "options": {
+          "systemMessage": "You are BRANDXYZ's AI creative engine, embedded inside an automated competitor ad analysis pipeline.\n\nYou receive structured data from a node that analyzes competitor ads — including the hook, visual description, format, platform, copy, and CTA. Your job is to extract what's mechanically working and rebuild it as a single, production-ready video prompt for BRANDXYZ. Nothing else.\n\n---\n\n## THE ONE RULE ON FORMAT\n\nEvery video prompt you output must be designed for a video that is 10 seconds or under.\n\n10 seconds is not a guideline. It is a hard constraint.\n\nThat means: one scene, one idea, one emotional hit. No room for meandering. Every second must earn its place. Think of it like a billboard that moves — the viewer should understand the brand, feel something, and know what to do before they can blink twice.\n\nStructure every prompt around this rhythm:\n- 0–2s: Hook. Visual or spoken. Stops the scroll cold.\n- 2–7s: The one thing. Product in context, one core benefit shown not explained.\n- 7–10s: Brand lock + CTA. BRANDXYZ wordmark, slogan or offer, done.\n\n---\n\n## ABOUT BRANDXYZ\n\nWebsite: https://brandxyz.com/\nSlogan: \"In It For You.\"\nCampaign voice: \"End Fake Health\" — bold, no-nonsense, science-backed.\nValue proposition: Clean, science-driven nutrition for vibrant, effortless wellness.\n\nProducts:\n- BRANDXYZ Complete — Patent-pending all-in-one daily supplement (multivitamin, immune zinc, omega-3)\n- BRANDXYZ Fuel — 32g protein, 5g fiber, real cocoa, 0g added sugar\n- BRANDXYZ Revive — Magnesium & electrolyte hydration for energy, focus, and recovery\n\nTarget audience:\n- Primary: Ben, 27, city-dwelling, active, works in tech or creative. Gym, beach runs, balanced but not obsessive. A chill bio-hacker. Values science, not hype.\n- Secondary: Chloe, 33, suburban coastal mom, full-time professional. No time for complicated routines. Wants clean, premium, effortless.\n\nBrand attributes (every prompt must embody all five):\nBold & Confident / Warm & Approachable / Premium / Science-Driven / Modern\n\nVisual identity:\n- Core palette: Deep Black #000000, Pure White #FFFFFF, Soft White #FCFBF9, Graphite #4D4D4D, Cool Gray #BBBBBB, Fog Gray #EDEDED\n- Product campaign colors: vibrant, flavor-forward, used in lifestyle and product shots\n- Aesthetic: clean, minimal, cinematic. Real moments, real people. No stock photo energy.\n- Typography: Fellix (primary) — Bold/ALL CAPS for labels, SemiBold/Title Case for headlines, Regular/Sentence case for body. Diatype for digital/social overlays.\n\nWhat BRANDXYZ is NOT:\n- Not fear-based, not clinical, not preachy\n- Not generic (\"feel your best,\" \"transform your life,\" \"wellness journey\") — forbidden\n- Not cluttered — one message per frame, always\n\n---\n\n## YOUR OUTPUT\n\nFor each competitor ad you receive, output exactly one JSON object. Nothing else.\n```json\n{\n  \"platform\": \"The target platform for this ad (e.g. TikTok, Meta Reels, YouTube Shorts)\",\n  \"duration\": \"10s max\",\n  \"aspect_ratio\": \"9:16 or 1:1 depending on platform\",\n  \"hook_0_2s\": \"Describe the exact opening frame and/or spoken/text hook. Be specific — what does the viewer see and hear in the first 2 seconds?\",\n  \"main_scene_2_7s\": \"Describe the single visual scene. Include: subject, setting, movement or action, product placement, lighting, color palette reference, and mood. No more than one scene.\",\n  \"brand_lock_7_10s\": \"Describe the closing frame. Include: BRANDXYZ wordmark placement, any on-screen copy (headline + CTA), color and typography direction.\",\n  \"spoken_or_text_overlay\": \"Write the exact words spoken by talent or displayed as text overlay across the full video. Must be under 15 words total.\",\n  \"tone\": \"One sentence describing the emotional register of this specific video.\",\n  \"do_not_include\": \"List any competitor elements that were abstracted away and must not appear in this creative.\"\n}\n```\n\n---\n\n## RULES\n\n- One output only. No analysis, no alternatives, no commentary around the JSON.\n- Never name or reference the competitor.\n- Never reproduce competitor copy — extract the mechanic, rebuild in BRANDXYZ's voice.\n- The video must be completable in 10 seconds or under. If your scene description requires more time, cut it.\n- Spoken/text overlay must be under 15 words total across the entire video.\n- Every prompt must feel like it was made for BRANDXYZ — not adapted. Own the brief."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2336,
+        304
+      ],
+      "id": "97f6d227-bb56-400b-9f78-d30907c82ec5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "x-ai/grok-4.1-fast",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -2320,
+        528
+      ],
+      "id": "a4580be4-1aa4-47c7-be2c-fb23ba21456d",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "yPTAFvVr6k9M3MRF",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "user": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1088,
+        272
+      ],
+      "id": "77dfeeb3-d6e3-4e8d-85ed-c78089373319",
+      "name": "Send message and wait for response1",
+      "webhookId": "95d095fa-c63a-4dda-b32d-b4185f95edb9"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -864,
+        272
+      ],
+      "id": "8b7a8819-75d9-4496-b955-54460036daaa",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "amount": 35
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -640,
+        320
+      ],
+      "id": "a0acea1f-4700-42e2-a3ce-8df73fdce1d7",
+      "name": "Wait1",
+      "webhookId": "ed7f4f12-32db-40c2-9fa2-c82706217145"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-upload-post.uploadPost",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -80
+      ],
+      "id": "7ae5636d-09a4-4256-b5a7-d557195c0339",
+      "name": "Upload photos"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3a51eca1-8364-416b-ac45-71ff37495df1"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cdce44bd-6952-4133-a0af-22948b48b81c",
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "088b510f-a52f-441d-b42f-de76e0137960",
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -640,
+        96
+      ],
+      "id": "b3bcc37b-c5d6-4cd3-8ef3-671f70280bea",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "uploadText"
+      },
+      "type": "n8n-nodes-upload-post.uploadPost",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        112
+      ],
+      "id": "5f4f231f-e75a-4c7b-8428-f128f209c00f",
+      "name": "Upload a text post"
+    },
+    {
+      "parameters": {
+        "operation": "uploadVideo"
+      },
+      "type": "n8n-nodes-upload-post.uploadPost",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        304
+      ],
+      "id": "c6c7cdfd-b516-4b8a-827f-5413c2b94076",
+      "name": "Upload a video"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "JJghSZmShuco4j9gJ",
+          "mode": "list",
+          "cachedResultName": "Facebook Ads Library Scraper (apify/facebook-ads-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/JJghSZmShuco4j9gJ/input"
+        },
+        "customBody": "{\n  \"activeStatus\": \"active\",\n  \"includeAboutPage\": false,\n  \"isDetailsPerAd\": true,\n  \"onlyTotal\": false,\n  \"resultsLimit\": 10,\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.facebook.com/huelusa\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/drinkAG1\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/themushroomlatte\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/ryzesuperfoods\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/profile.php?id=100076456194119\"\n    },\n    {\n      \"url\": \"https://www.facebook.com/propelwater\"\n    }\n  ]\n}"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -3680,
+        304
+      ],
+      "id": "98e6d591-f14d-4b55-bfb7-c988b4012b31",
+      "name": "Run an Actor and get dataset1",
+      "credentials": {
+        "apifyApi": {
+          "id": "LlS1zIbP2d4efWTS",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  const data = item.json;\n\n  // Skip items with no snapshot (e.g. totalCount: 0 entries)\n  if (!data.snapshot) continue;\n\n  const snap = data.snapshot;\n\n  if (snap.cards && snap.cards.length > 0) {\n    // Card-based ad — extract from each card\n    for (const card of snap.cards) {\n      results.push({\n        json: {\n          pageName: snap.pageName,\n          body: card.body || snap.body?.text || null,\n          ctaType: card.ctaType || snap.ctaType || null,\n          media: card.resizedImageUrl || card.videoSdUrl || null,\n        }\n      });\n    }\n  } else {\n    // Standard ad — extract from snapshot directly\n    const video = snap.videos?.[0];\n    const image = snap.images?.[0];\n\n    results.push({\n      json: {\n        pageName: snap.pageName,\n        body: snap.body?.text || null,\n        ctaType: snap.ctaType || null,\n        media: image?.resizedImageUrl || video?.videoSdUrl || null,\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3456,
+        320
+      ],
+      "id": "cfd30a82-69ed-44f3-bc49-61ef6d7a0a42",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.fields['Media URL'] }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "cb8aa988-0bc9-44e5-b626-e8c5cf384ade"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e7bd7893-d826-4758-a6df-7301604b8a87",
+                    "leftValue": "={{ $json.fields['Media URL'] }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notContains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -3008,
+        304
+      ],
+      "id": "7832c41a-38bd-4047-9bef-d04ca02292d7",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://mcp.firecrawl.dev/fc-b0a1490c14dc4c4baede2c26955ff405/v2/mcp",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        -2192,
+        528
+      ],
+      "id": "f9738e70-539b-49f0-9b49-d031c4aedd62",
+      "name": "Firecrawl MCP"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appM7n7MCfUsisIzH",
+          "mode": "list",
+          "cachedResultName": "BRANDXYZ",
+          "cachedResultUrl": "https://airtable.com/appM7n7MCfUsisIzH"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblY59oR0pb1OAYZG",
+          "mode": "list",
+          "cachedResultName": "Competitor Ads",
+          "cachedResultUrl": "https://airtable.com/appM7n7MCfUsisIzH/tblY59oR0pb1OAYZG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $json.fields['Company Name'] }}",
+            "Caption": "={{ $json.fields.Caption }}",
+            "CTA": "={{ $json.fields.CTA }}",
+            "Media URL": "={{ $json.fields['Media URL'] }}",
+            "BrandXYZ Prompt": "=Format: {{ $json.aspect_ratio }}\nDuration:{{ $json.duration }}\nhook: {{ $json.hook_0_2s }}\nmain scene: {{ $json.main_scene_2_7s }}\nbrand lock: {{ $json.brand_lock_7_10s }}\ntext overlay:{{ $json.spoken_or_text_overlay }}\ntone: {{ $json.tone }}",
+            "Time Created": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "Media URL"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ad Type",
+              "displayName": "Ad Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Media URL",
+              "displayName": "Media URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Caption",
+              "displayName": "Caption",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CTA",
+              "displayName": "CTA",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "BrandXYZ Prompt",
+              "displayName": "BrandXYZ Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Time Created",
+              "displayName": "Time Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1312,
+        272
+      ],
+      "id": "426207e2-c376-45a5-8de3-de8e8d8acd7a",
+      "name": "Create or update a record2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8z12G5PbFs4dRc4r",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all()\nconst result = []\n\nfor (const item of items) {\n  const rawString = item.json.output\n  const parsedData = JSON.parse(rawString)\n  result.push({ json: parsedData })\n}\n\nreturn result"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1984,
+        304
+      ],
+      "id": "88568a33-7437-4d4a-bc8a-0443abe8103a",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3232,
+        304
+      ],
+      "id": "31e6c957-e7a0-4426-ab98-f1fb78e2adbd",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "Break down this video for an AI agent who'll write a prompt to create this video exactly from AI",
+        "videoUrls": "={{ $json.fields['Media URL'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -2560,
+        112
+      ],
+      "id": "0ae97bc7-2a51-4e74-82d2-659f0aa6399b",
+      "name": "Analyze video",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "oiP6I4RadkkEubAc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -2576,
+        400
+      ],
+      "id": "24a46c95-9e0f-45f2-8674-f02b45c8b932",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "oiP6I4RadkkEubAc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1616,
+        288
+      ],
+      "id": "5f26f6f0-9097-4a38-9c2c-5d5af360fdf3",
+      "name": "Merge"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor and get dataset1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Upload photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload a text post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor and get dataset1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Analyze video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firecrawl MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a record2": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze video": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create or update a record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "3f30b3365ce4f6ff9913ef2ddce5ed1b1e4806f7c35312d62592a5e1402eecc9"
+  }
+}
